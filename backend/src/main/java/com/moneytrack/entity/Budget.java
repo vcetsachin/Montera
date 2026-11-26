@@ -1,0 +1,3 @@
+package com.moneytrack.entity;
+import jakarta.persistence.*;
+@Entity @Table(name="monthly_budgets",uniqueConstraints=@UniqueConstraint(columnNames={"user_id","month_key"})) public class Budget { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="user_id") private User user; @Column(name="month_key",nullable=false) private String month; @Column(nullable=false) private Double amount; public Long getId(){return id;} public User getUser(){return user;} public void setUser(User v){user=v;} public String getMonth(){return month;} public void setMonth(String v){month=v;} public Double getAmount(){return amount;} public void setAmount(Double v){amount=v;} }

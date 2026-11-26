@@ -1,0 +1,8 @@
+1) Install JDK 21, Maven, MySQL 8, and VS Code Live Server.
+2) Open backend/src/main/resources/application.properties.example; copy it as application.properties and set your MySQL username/password.
+3) In a terminal: cd backend && mvn spring-boot:run
+4) In VS Code, open the project root and start Live Server on login.html.
+5) Register a new user. Transactions, budgets, custom categories and PDF bills are now stored in MySQL.
+6) For a full run, backend must remain running at http://localhost:8080.
+
+Note: Existing Gemini browser key was intentionally removed for security. Configure a server-side AI integration separately before using AI chat.

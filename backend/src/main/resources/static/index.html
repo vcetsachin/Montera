@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Finance & Expense Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+ <link rel="stylesheet" href="../../../../../CSS/style.css">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="../../../../../js/api.js" defer></script>
+<!-- JSON.parse(localStorage.getItem("financeUsers")); -->
+<script src="../../../../../js/session.js" defer></script>
+<script src="../../../../../js/storage.js" defer></script>
+<script src="../../../../../js/transactions.js" defer></script>
+<script src="../../../../../js/budget.js" defer></script>
+<script src="../../../../../js/charts.js" defer></script>
+<script src="../../../../../js/categories.js" defer></script>
+<script src="../../../../../js/bills.js" defer></script>
+<script src="../../../../../js/notifications.js" defer></script>
+<script src="../../../../../js/insights.js" defer></script>
+
+<script src="../../../../../js/app.js" defer></script>
+<script src="../../../../../js/ai.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>MoneyTrack</h2>
+            </div>
+
+            <nav class="navigation">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#budget">Monthly Budget</a>
+    <a href="#reports">Reports</a>
+    <a href="#financial-health">Financial Health</a>
+    <a href="#save-bills">Save Bills</a>
+    <a href="#ai-assistant">AI Assistant</a>
+
+    <a type="button" id="add-category-btn">+ Add Category</a>
+
+    <div class="user-profile">
+        <span id="logged-in-user"></span>
+        <button type="button" id="logout-btn">Logout</button>
+    </div>
+</nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <h1>Personal Finance & Expense Tracker</h1>
+                    <p>Manage your income and expenses smartly.</p>
+                </div>
+
+                <button id="theme-toggle" type="button">
+                    Toggle Theme
+                </button>
+
+            </header>
+
+
+           
+<!-- Dashboard Section -->
+<section id="dashboard" class="dashboard-section">
+
+    <div class="dashboard-heading">
+        <div>
+            <h2>Welcome to Your Dashboard 👋</h2>
+            <p>Here's your personal financial overview.</p>
+        </div>
+        <span class="dashboard-badge">💰 MoneyTrack</span>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+
+        <div class="summary-card income-card">
+            <div class="card-top">
+                <span>Total Income</span>
+                <span class="card-icon">💵</span>
+            </div>
+            <h3 id="total-income">₹0.00</h3>
+            <p>Money you've earned</p>
+        </div>
+
+        <div class="summary-card expense-card">
+            <div class="card-top">
+                <span>Total Expenses</span>
+                <span class="card-icon">💸</span>
+            </div>
+            <h3 id="total-expenses">₹0.00</h3>
+            <p>Money you've spent</p>
+        </div>
+
+        <div class="summary-card balance-card">
+            <div class="card-top">
+                <span>Available Balance</span>
+                <span class="card-icon">🏦</span>
+            </div>
+            <h3 id="total-balance">₹0.00</h3>
+            <p>Your remaining balance</p>
+        </div>
+
+        <div class="summary-card savings-card">
+            <div class="card-top">
+                <span>Total Savings</span>
+                <span class="card-icon">🎯</span>
+            </div>
+            <h3 id="total-savings">₹0.00</h3>
+            <p>Keep saving regularly</p>
+        </div>
+
+    </div>
+
+
+    <!-- Welcome Banner -->
+    <div class="dashboard-banner">
+        <div>
+            <h2>Take Control of Your Money 🚀</h2>
+            <p>Track your spending, manage your budget and build better financial habits.</p>
+        </div>
+        <div class="banner-emoji">📊</div>
+    </div>
+
+    
+    <!-- Quick Actions -->
+    <div class="dashboard-block">
+        <h3>Quick Actions</h3>
+
+        <div class="quick-actions">
+
+            <a href="#transactions" class="quick-action">
+                <span>➕</span>
+                <strong>Add Transaction</strong>
+                <small>Record income or expense</small>
+            </a>
+
+            <a href="#budget" class="quick-action">
+                <span>🎯</span>
+                <strong>Manage Budget</strong>
+                <small>Set monthly spending limit</small>
+            </a>
+
+            <a href="#reports" class="quick-action">
+                <span>📈</span>
+                <strong>View Reports</strong>
+                <small>Analyze your finances</small>
+            </a>
+
+            <a href="#save-bills" class="quick-action">
+                <span>📄</span>
+                <strong>Save Bills</strong>
+                <small>Manage your PDF bills</small>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Financial Tips -->
+    <div class="dashboard-block">
+        <h3>💡 Smart Money Tips</h3>
+
+        <div class="money-tips">
+
+            <div class="tip-card">
+                <span>📌</span>
+                <div>
+                    <h4>Follow the 50/30/20 Rule</h4>
+                    <p>Use 50% for needs, 30% for wants and 20% for savings.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span>🛡️</span>
+                <div>
+                    <h4>Build an Emergency Fund</h4>
+                    <p>Try to save money for unexpected expenses.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span>📉</span>
+                <div>
+                    <h4>Track Every Expense</h4>
+                    <p>Small daily expenses can make a big difference.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+
+            <!-- Add Transaction Section -->
+            <section id="transactions" class="transaction-section">
+
+                <h2>Add New Transaction</h2>
+                
+
+                <form id="transaction-form">
+
+                    <div class="form-group">
+                        <label for="title">Transaction Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="Enter transaction title"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                   <div class="category-input-group">
+
+    <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="Education">Education</option>
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Travel">Travel</option>
+        <option value="Medical">Medical</option>
+    </select>
+
+</div>
+                    <div class="form-group">
+                        <label for="date">Transaction Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <button type="submit" id="submit-btn">
+                        Add Transaction
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Transaction History -->
+            <section id="transactions-history" class="history-section">
+
+                <h2>Transaction History</h2>
+    
+
+                
+                <div class="filter-controls">
+                    
+
+                    <input
+                        type="search"
+                        id="search-transaction"
+                        placeholder="Search transactions..."
+                    >
+                    
+
+                    <select id="filter-type">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+    
+                    
+
+                    <select id="filter-category">
+                        <option value="all">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Education">Education</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="button" id="export-csv">
+                        Export CSV
+                    </button>
+
+                </div>
+
+
+<div class="advanced-filters">
+
+    <input type="date"
+        id="filter-start-date"
+        aria-label="Start date">
+
+    <input type="date"
+        id="filter-end-date"
+        aria-label="End date">
+
+    <select id="sort-transactions">
+        <option value="latest">Latest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="highest">Highest Amount</option>
+        <option value="lowest">Lowest Amount</option>
+    </select>
+
+    <button type="button" id="reset-filters">
+        Reset Filters
+    </button>
+
+</div>
+
+                
+            <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-list">
+                            <!-- JavaScript will add transactions here -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+           
+<!-- Monthly Budget Section -->
+<section id="budget" class="budget-section">
+
+    <h2>Monthly Budget</h2>
+
+    <!-- Budget Form -->
+    <form id="budget-form">
+
+        <div class="form-group">
+            <label for="monthly-budget">Set Monthly Budget (₹)</label>
+
+            <input
+                type="number"
+                id="monthly-budget"
+                placeholder="Enter your monthly budget"
+                min="0.01"
+                step="0.01"
+                required
+            >
+        </div>
+
+        <button type="submit">Save Budget</button>
+
+    </form>
+
+    <!-- Budget Information -->
+    <div class="budget-info">
+
+        <p>
+            Monthly Budget:
+            <span id="budget-total">₹0.00</span>
+        </p>
+
+        <p>
+            Amount Spent:
+            <span id="budget-spent">₹0.00</span>
+        </p>
+
+        <p>
+            Remaining Budget:
+            <span id="budget-remaining">₹0.00</span>
+        </p>
+
+    </div>
+
+    <!-- Budget Progress -->
+<progress id="budget-progress" value="0" max="100"></progress>
+    <p id="budget-message"></p>
+
+    <!-- Category-wise Spending -->
+    <div class="category-budget-report">
+
+        <h3>Category-wise Spending</h3>
+
+        <div id="category-budget-report"></div>
+
+    </div>
+
+    <!-- Smart Budget Notifications -->
+    <div class="notification-settings">
+
+        <h3>🔔 Smart Budget Notifications</h3>
+
+        <p id="budget-alert-message">
+            Set your monthly budget to receive alerts.
+        </p>
+
+        <button type="button" id="enable-notifications">
+            Enable Browser Notifications
+        </button>
+
+    </div>
+
+</section>
+
+
+
+            <!-- Reports Section -->
+            <section id="reports" class="reports-section">
+
+                <h2>Financial Reports</h2>
+
+                <div class="chart-container">
+
+                    <div class="chart-card">
+                        <h3>Category-wise Expenses</h3>
+                        <canvas id="category-chart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Monthly Income vs Expenses</h3>
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Financial Health Section -->
+
+
+
+<section id="financial-health" class="financial-health-section">
+
+    <h2>💚 Financial Health</h2>
+
+    <p>Understand your financial condition and improve your savings.</p>
+
+    <div class="health-card">
+        <h3>Financial Health Score</h3>
+        <h2 id="phase12-health-score">0 / 100</h2>
+        <p id="phase12-health-status">
+            Waiting for financial data...
+        </p>
+    </div>
+
+    <div class="health-card">
+        <h3>💰 Savings Rate</h3>
+        <h2 id="phase12-savings-rate">0%</h2>
+        <p>Your income savings percentage.</p>
+    </div>
+
+    <div class="health-card">
+        <h3>💡 Financial Tips</h3>
+        <p id="phase12-financial-tip">
+            Your financial tips will appear here.
+        </p>
+    </div>
+
+</section>
+
+
+
+
+<!-- AI FINANCIAL ASSISTANT -->
+
+<section class="ai-assistant" id="ai-assistant">
+
+    <h2>🤖 Gemini AI Financial Assistant</h2>
+
+    <p>Ask anything about your personal finances.</p>
+
+    <div id="ai-chat-box" class="ai-chat-box">
+
+        <div class="ai-message bot-message">
+            Hello! I am your AI Financial Assistant.
+            How can I help you today?
+        </div>
+
+    </div>
+
+    <div class="ai-input-area">
+
+        <input
+            type="text"
+            id="ai-user-input"
+            placeholder="Ask about your expenses..."
+        >
+
+        <button type="button" id="ai-send-btn">
+            Send
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- SAVE BILLS SECTION -->
+
+<section class="bills-section" id="save-bills">
+
+    <h2>📄 Save Bills</h2>
+
+    <form id="bill-form">
+
+        <input
+            type="text"
+            id="bill-title"
+            placeholder="Enter bill name"
+            required
+        >
+
+        <input
+            type="number"
+            id="bill-amount"
+            placeholder="Enter bill amount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <input
+            type="date"
+            id="bill-date"
+            required
+        >
+
+        <label for="bill-file">Upload PDF Bill</label>
+
+        <input
+            type="file"
+            id="bill-file"
+            accept="application/pdf,.pdf"
+            required
+        >
+
+        <button type="submit">
+            Save Bill
+        </button>
+
+    </form>
+
+    <h3>My Saved Bills</h3>
+
+    <div id="saved-bills-list" class="saved-bills-list">
+        No bills saved yet.
+    </div>
+
+</section>
+
+
+
+
+
+
+
+        </main>
+
+    </div>
+</body>
+</html>
